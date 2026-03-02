@@ -23,18 +23,15 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "notes_db"
                 )
-                    .addMigrations(MIGRATION_1_2) // подключаем миграцию
-                    // .fallbackToDestructiveMigration() // если хочешь удалить старые данные
+                    .addMigrations(MIGRATION_1_2)
                     .build()
                 INSTANCE = instance
                 instance
             }
         }
 
-        // Миграция с версии 1 → 2
         private val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // Добавляем новое поле isDone с дефолтным значением 0 (false)
                 database.execSQL("ALTER TABLE Note ADD COLUMN isDone INTEGER NOT NULL DEFAULT 0")
             }
         }
