@@ -15,6 +15,7 @@ class NoteViewModel(private val repository: NoteRepository) : ViewModel() {
     val notes: StateFlow<List<Note>> = _notes.asStateFlow()
 
     init {
+        // Подписка на все заметки из Repository
         viewModelScope.launch {
             repository.allNotes.collect { _notes.value = it }
         }
@@ -32,13 +33,9 @@ class NoteViewModel(private val repository: NoteRepository) : ViewModel() {
         repository.delete(note)
     }
 
-    fun searchNotes(query: String) = viewModelScope.launch {
-        repository.allNotes.collect { list ->
-            _notes.value = if (query.isEmpty()) {
-                list
-            } else {
-                list.filter { it.title.contains(query, ignoreCase = true) || it.content.contains(query, ignoreCase = true) }
-            }
+    fun searchNotes(query: String) {
+        viewModelScope.launch {
+            repository.searchNotes(query).collect { _notes.value = it }
         }
     }
 }

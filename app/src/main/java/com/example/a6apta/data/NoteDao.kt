@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 interface NoteDao {
 
     @Query("SELECT * FROM notes ORDER BY timestamp DESC")
-    fun getAllNotes(): Flow<List<Note>>
+    fun getAllNotes(): Flow<List<Note>>  // <-- Flow для автоматического обновления UI
 
     @Insert
     suspend fun insert(note: Note)
